@@ -1,25 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { fetchCountries } from './features/countries/countriesSlice'
+import SearchBox from './components/SearchBox'
+import CountriesGrid from './components/CountriesGrid'
+import CountryModal from './components/CountryModal'
 
-function App() {
+
+export default function App() {
+  const dispatch = useDispatch()
+  const [selected, setSelected] = useState(null)
+
+
+  useEffect(() => {
+    dispatch(fetchCountries())
+  }, [dispatch])
+
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container py-5 app-container">
+      <div className="app-header">
+        <h1><span className="emoji">🌍</span> Countries Explorer</h1>
+        <p>Discover amazing facts about countries around the world</p>
+      </div>
+      <SearchBox />
+      <CountriesGrid setSelected={setSelected} />
+      <CountryModal country={selected} onClose={() => setSelected(null)} />
     </div>
-  );
+  )
 }
-
-export default App;
